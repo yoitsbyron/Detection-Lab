@@ -1,0 +1,6 @@
+.vagrant/
+*.box
+*.log
+*.pcap
+wazuh-install-files.tar
+wazuh-passwords.txt

@@ -1,0 +1,53 @@
+# -*- mode: ruby -*-
+# Detection lab: Wazuh (SIEM), Windows 11 (victim), Kali (attacker).
+#
+# All three VMs share a host-only network (192.168.56.0/24).
+# Vagrant also gives each VM a NAT adapter so they can reach the internet
+# for downloads. Nothing is bridged to the home LAN, so nothing on the LAN
+# can reach into the lab.
+
+Vagrant.configure("2") do |config|
+
+  # SIEM
+  config.vm.define "wazuh" do |m|
+    m.vm.box = "bento/ubuntu-24.04"
+    m.vm.hostname = "wazuh"
+    m.vm.network "private_network", ip: "192.168.56.10"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "lab-wazuh"
+      vb.memory = 8192
+      vb.cpus = 4
+    end
+  end
+
+  # Victim
+  config.vm.define "win" do |m|
+    m.vm.box = "gusztavvargadr/windows-11"
+    # Pinned: the latest version (2607.1.0) lists a VirtualBox build that 404s.
+    m.vm.box_version = "2601.0.0"
+    m.vm.hostname = "win-victim"
+    m.vm.communicator = "winrm"
+    m.vm.boot_timeout = 900
+    m.vm.network "private_network", ip: "192.168.56.20"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "lab-win-victim"
+      vb.memory = 6144
+      vb.cpus = 2
+      vb.gui = true
+    end
+  end
+
+  # Attacker
+  config.vm.define "kali" do |m|
+    m.vm.box = "kalilinux/rolling"
+    m.vm.hostname = "kali"
+    m.vm.network "private_network", ip: "192.168.56.30"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "lab-kali"
+      vb.memory = 4096
+      vb.cpus = 2
+      vb.gui = true
+    end
+  end
+
+end
