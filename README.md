@@ -58,7 +58,7 @@ Setup instructions will go here once the Vagrantfile is working. The goal: clone
 
 ## Roadmap
 
-- [ ] Week 1: Lab running, logs flowing into Wazuh
+- [✅] Week 1: Lab running, logs flowing into Wazuh
 - [ ] Week 2: First cycle (brute force)
 - [ ] Week 3: Second cycle (PowerShell)
 - [ ] Week 4: Third cycle (persistence), coverage map
